@@ -3,19 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wedding Invitation | Sumayya & Groom</title>
-  <!-- Google Fonts for Luxury Calligraphy & Serif -->
+  <title>Wedding Invitation | Dr. Sumayya Salim & Muhsin S. R</title>
+  <!-- Google Fonts: Luxury English + Malayalam -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Manjari:wght@400;700&family=Montserrat:wght@300;400;500;600&family=Noto+Serif+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body class="lang-en">
 
-  <!-- Background Music (Replace src with your favorite instrumental mp3 link) -->
+  <!-- Background Music -->
   <audio id="bg-music" loop>
     <source src="https://cdn.pixabay.com/download/audio/2022/02/07/audio_1822015524.mp3?filename=romantic-piano-11005.mp3" type="audio/mpeg">
   </audio>
+
+  <!-- Floating Language Toggle Button -->
+  <button id="lang-toggle" class="lang-btn" aria-label="Switch Language">
+    മലയാളം
+  </button>
 
   <!-- Floating Music Control Button -->
   <button id="music-toggle" class="music-btn" aria-label="Toggle Music" title="Play/Pause Music">
@@ -32,12 +37,19 @@
     
     <div class="seal-container" id="open-card-btn">
       <div class="floral-crest">❀</div>
-      <p class="envelope-subtitle">YOU ARE CORDIALLY INVITED TO THE WEDDING OF</p>
-      <h1 class="envelope-names">Sumayya &amp; Partner</h1>
+      <p class="envelope-subtitle" data-en="YOU ARE INVITED TO THE WEDDING OF" data-ml="വിവാഹ ക്ഷണക്കത്ത്">
+        YOU ARE INVITED TO THE WEDDING OF
+      </p>
+      <h1 class="envelope-names" data-en="Dr. Sumayya &amp; Muhsin" data-ml="ഡോ. സുമയ്യ &amp; മുഹ്‌സിൻ">
+        Dr. Sumayya &amp; Muhsin
+      </h1>
       <div class="wax-seal">
-        <span>Tap to<br>Open</span>
+        <span class="monogram">SM</span>
+        <span class="tap-text" data-en="Tap to Open" data-ml="തുറക്കുക">Tap to Open</span>
       </div>
-      <p class="tap-hint">Click the seal to unlock invitation</p>
+      <p class="tap-hint" data-en="Sunday, 10th January 2027" data-ml="2027 ജനുവരി 10, ഞായറാഴ്ച">
+        Sunday, 10th January 2027
+      </p>
     </div>
   </div>
 
@@ -57,87 +69,145 @@
 
     <!-- Hero Section -->
     <section class="glass-card hero-card fade-in">
-      <p class="bismillah">In the name of Allah, the Most Gracious, the Most Merciful</p>
-      <p class="invite-intro">Together with their beloved families</p>
+      <p class="bismillah" data-en="In the name of Allah, the Most Gracious, the Most Merciful" data-ml="അസ്സലാമു അലൈക്കും">
+        In the name of Allah, the Most Gracious, the Most Merciful
+      </p>
+      
+      <!-- Parents & Family Block -->
+      <div class="family-box">
+        <p class="parents-names" data-en="A. Salim &amp; Shanifa Salim" data-ml="എ. സലീം &amp; ഷാനിഫ സലീം">
+          A. Salim &amp; Shanifa Salim
+        </p>
+        <p class="family-address" data-en="Sumayya Manzil, Pallikkunnil Veedu, Thottumpuram, K.T. Kunnu P.O, Kallara" data-ml="സുമയ്യ മൻസിൽ, പള്ളിക്കുന്നിൽ വീട്, തോട്ടുംപുറം, കെ.റ്റി. കുന്ന് പി.ഒ., കല്ലറ">
+          Sumayya Manzil, Pallikkunnil Veedu, Thottumpuram, K.T. Kunnu P.O, Kallara
+        </p>
+        <a href="tel:8086866999" class="phone-badge">
+          📞 <span data-en="Ph: 8086866999" data-ml="ഫോൺ: 8086866999">Ph: 8086866999</span>
+        </a>
+      </div>
+
+      <p class="invite-intro" data-en="Cordially invite you to join the wedding ceremony of our beloved daughter" data-ml="മാന്യരേ, ഞങ്ങളുടെ മകൾ">
+        Cordially invite you to join the wedding ceremony of our beloved daughter
+      </p>
       
       <div class="couple-names">
-        <h1 class="script-name">Sumayya</h1>
-        <span class="ampersand">&amp;</span>
-        <h1 class="script-name">Muhammed</h1>
+        <h1 class="script-name" data-en="Dr. Sumayya Salim" data-ml="ഡോ. സുമയ്യ സലീം">
+          Dr. Sumayya Salim
+        </h1>
+        <p class="ml-sub-verb" data-en="with" data-ml="വിവാഹിതയാവുകയാണ്.">with</p>
+        <h1 class="script-name" data-en="Muhsin. S. R" data-ml="വരൻ : മുഹ്‌സിൻ. എസ്. ആർ">
+          Muhsin. S. R
+        </h1>
+      </div>
+
+      <!-- Groom Family Details -->
+      <div class="groom-family-box">
+        <p class="groom-parents" data-en="S/o Shihabudeen &amp; Rasheeda Beevi" data-ml="S/o ശിഹാബുദ്ദീൻ &amp; റഷീദ ബീവി">
+          S/o Shihabudeen &amp; Rasheeda Beevi
+        </p>
+        <p class="family-address" data-en="Shibeena Manzil, Paluvalli, Kanjiranada, Pangode" data-ml="ഷിബീന മൻസിൽ, പാലുവള്ളി, കാഞ്ഞിരനട, പാങ്ങോട്">
+          Shibeena Manzil, Paluvalli, Kanjiranada, Pangode
+        </p>
       </div>
 
       <div class="divider">
         <span>✦</span>
       </div>
 
-      <p class="invite-text">
-        Request the honor of your presence and blessings on the auspicious occasion of their Nikah &amp; Wedding Reception
+      <p class="invite-text" data-en="We solicit your gracious presence and prayers on the auspicious occasion of the Nikah and the wedding feast that follows." data-ml="പ്രസ്തുത നിക്കാഹിലും തുടർന്നുള്ള വിരുന്ന് സൽക്കാരത്തിലും താങ്കളുടെ സകുടുംബ സാന്നിധ്യം സാദരം ക്ഷണിച്ചുകൊള്ളുന്നു.">
+        We solicit your gracious presence and prayers on the auspicious occasion of the Nikah and the wedding feast that follows.
       </p>
     </section>
 
     <!-- Creative Countdown Timer -->
     <section class="glass-card countdown-card fade-in">
-      <h2 class="section-title">Counting Down to Forever</h2>
+      <h2 class="section-title" data-en="Counting Down to the Big Day" data-ml="ശുഭമുഹൂർത്തത്തിലേക്ക്">
+        Counting Down to the Big Day
+      </h2>
       <div class="countdown-grid" id="countdown">
         <div class="time-box">
           <span class="time-val" id="days">00</span>
-          <span class="time-label">Days</span>
+          <span class="time-label" data-en="Days" data-ml="ദിവസം">Days</span>
         </div>
         <div class="time-box">
           <span class="time-val" id="hours">00</span>
-          <span class="time-label">Hours</span>
+          <span class="time-label" data-en="Hours" data-ml="മണിക്കൂർ">Hours</span>
         </div>
         <div class="time-box">
           <span class="time-val" id="minutes">00</span>
-          <span class="time-label">Mins</span>
+          <span class="time-label" data-en="Mins" data-ml="മിനിറ്റ്">Mins</span>
         </div>
         <div class="time-box">
           <span class="time-val" id="seconds">00</span>
-          <span class="time-label">Secs</span>
+          <span class="time-label" data-en="Secs" data-ml="സെക്കൻഡ്">Secs</span>
         </div>
       </div>
     </section>
 
     <!-- Event Details Card -->
     <section class="glass-card details-card fade-in">
-      <h2 class="section-title">Wedding Celebrations</h2>
+      <h2 class="section-title" data-en="Wedding Details" data-ml="വിവാഹ വിവരങ്ങൾ">
+        Wedding Details
+      </h2>
       
       <div class="event-row">
+        <!-- Date -->
         <div class="event-item">
           <div class="event-icon">📅</div>
-          <h3>Date &amp; Day</h3>
-          <p class="highlight-text">Sunday, 24th January 2027</p>
-          <p class="sub-text">Nikah at 11:30 AM</p>
+          <h3 data-en="Date &amp; Day" data-ml="തീയതി &amp; ദിവസം">Date &amp; Day</h3>
+          <p class="highlight-text" data-en="Sunday, 10th January 2027" data-ml="2027 ജനുവരി 10, ഞായറാഴ്ച">
+            Sunday, 10th January 2027
+          </p>
+          <p class="sub-text" data-en="(1448 Sha'ban 2)" data-ml="(1448 ശഅബാൻ 2)">
+            (1448 Sha'ban 2)
+          </p>
         </div>
 
+        <!-- Nikah Time -->
         <div class="event-item">
-          <div class="event-icon">🏛️</div>
-          <h3>Venue &amp; Auditorium</h3>
-          <p class="highlight-text">Royal Palace Convention Centre</p>
-          <p class="sub-text">Kallara, Thiruvananthapuram, Kerala</p>
+          <div class="event-icon">🕌</div>
+          <h3 data-en="Nikah Ceremony" data-ml="നിക്കാഹ് സമയം">Nikah Ceremony</h3>
+          <p class="highlight-text" data-en="11:30 AM – 12:00 Noon" data-ml="പകൽ 11:30 നുമേൽ 12:00 നകം">
+            11:30 AM – 12:00 Noon
+          </p>
+          <p class="sub-text" data-en="Followed by Wedding Feast" data-ml="തുടർന്ന് വിരുന്ന് സൽക്കാരം">
+            Followed by Wedding Feast
+          </p>
         </div>
+      </div>
+
+      <!-- Venue Box -->
+      <div class="venue-highlight">
+        <div class="event-icon">🏛️</div>
+        <h3 data-en="Venue" data-ml="വേദി">Venue</h3>
+        <p class="highlight-text" data-en="Gago Convention Centre, Kadakkal" data-ml="ഗാഗോ കൺവെൻഷൻ സെന്റർ, കടയ്ക്കൽ">
+          Gago Convention Centre, Kadakkal
+        </p>
       </div>
 
       <!-- Action Buttons -->
       <div class="action-buttons">
         <a id="calendar-btn" href="#" target="_blank" class="btn btn-gold">
-          📆 Save to Calendar
+          📆 <span data-en="Save to Calendar" data-ml="കലണ്ടറിൽ സേവ് ചെയ്യുക">Save to Calendar</span>
         </a>
         <button id="share-btn" class="btn btn-pastel">
-          📲 Share on WhatsApp
+          📲 <span data-en="Share on WhatsApp" data-ml="വാട്സ്ആപ്പിൽ ഷെയർ ചെയ്യുക">Share on WhatsApp</span>
         </button>
       </div>
     </section>
 
     <!-- Embedded Google Map Section -->
     <section class="glass-card map-card fade-in">
-      <h2 class="section-title">Venue Location</h2>
-      <p class="sub-text" style="margin-bottom: 15px;">Tap the map below for turn-by-turn navigation</p>
+      <h2 class="section-title" data-en="Venue Location" data-ml="ഓഡിറ്റോറിയം ലൊക്കേഷൻ">
+        Venue Location
+      </h2>
+      <p class="sub-text" style="margin-bottom: 15px;" data-en="Gago Convention Centre, Kadakkal" data-ml="ഗാഗോ കൺവെൻഷൻ സെന്റർ, കടയ്ക്കൽ">
+        Gago Convention Centre, Kadakkal
+      </p>
       
       <div class="map-frame-wrapper">
-        <!-- Replace the src URL below with your Auditorium's Google Maps Embed link -->
         <iframe 
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31546.85492576363!2d76.9248!3d8.7456!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b05c11111111111%3A0x1111111111111111!2sKallara%2C%20Kerala!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
+          src="https://maps.google.com/maps?q=Gago%20Convention%20Centre%2C%20Kadakkal&t=&z=15&ie=UTF8&iwloc=&output=embed" 
           width="100%" 
           height="280" 
           style="border:0;" 
@@ -147,15 +217,19 @@
         </iframe>
       </div>
 
-      <a href="https://maps.google.com/?q=Kallara,Thiruvananthapuram" target="_blank" class="btn btn-outline" style="margin-top: 15px;">
-        📍 Open in Google Maps App
+      <a href="https://maps.google.com/?q=Gago+Convention+Centre,+Kadakkal" target="_blank" class="btn btn-outline" style="margin-top: 15px;">
+        📍 <span data-en="Open in Google Maps" data-ml="ഗൂഗിൾ മാപ്പിൽ തുറക്കുക">Open in Google Maps</span>
       </a>
     </section>
 
     <!-- Footer -->
     <footer class="footer fade-in">
-      <p class="footer-quote">"And We created you in pairs" — Quran 78:8</p>
-      <p class="footer-credit">With Best Compliments from Family &amp; Friends</p>
+      <p class="footer-quote" data-en="&quot;And We created you in pairs&quot; — Quran 78:8" data-ml="സസ്നേഹം, കുടുംബാംഗങ്ങൾ &amp; സുഹൃത്തുക്കൾ">
+        "And We created you in pairs" — Quran 78:8
+      </p>
+      <p class="footer-credit" data-en="With Best Compliments from Family &amp; Friends" data-ml="എല്ലാവരുടെയും പ്രാർത്ഥനയും സാന്നിധ്യവും പ്രതീക്ഷിക്കുന്നു">
+        With Best Compliments from Family &amp; Friends
+      </p>
     </footer>
 
   </main>
