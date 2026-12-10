@@ -4,9 +4,8 @@
   --blush: #e8a5b2;
   --deep-rose: #9e5a68;
   --gold: #c9a24b;
-  --gold-light: #f3e5ab;
   --text-dark: #4a3b3e;
-  --glass-bg: rgba(255, 252, 249, 0.82);
+  --glass-bg: rgba(255, 252, 249, 0.85);
 }
 
 * {
@@ -24,6 +23,31 @@ body {
   position: relative;
 }
 
+/* Malayalam Typography Adjustments */
+body.lang-ml {
+  font-family: 'Manjari', sans-serif;
+}
+
+body.lang-ml .script-name,
+body.lang-ml .envelope-names {
+  font-family: 'Noto Serif Malayalam', serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+body.lang-ml .section-title {
+  font-family: 'Noto Serif Malayalam', serif;
+  font-size: 23px;
+}
+
+body.lang-ml .bismillah,
+body.lang-ml .invite-text,
+body.lang-ml .highlight-text {
+  font-family: 'Noto Serif Malayalam', serif;
+  line-height: 1.7;
+}
+
 /* Falling Petals Canvas */
 #petals-canvas {
   position: fixed;
@@ -33,6 +57,30 @@ body {
   height: 100%;
   pointer-events: none;
   z-index: 5;
+}
+
+/* Floating Language Toggle Button */
+.lang-btn {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  padding: 9px 18px;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--deep-rose);
+  border: 1.5px solid var(--gold);
+  font-family: 'Manjari', 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  z-index: 1000;
+  box-shadow: 0 4px 15px rgba(158, 90, 104, 0.2);
+  transition: all 0.3s ease;
+}
+
+.lang-btn:hover {
+  background: var(--gold);
+  color: #fff;
 }
 
 /* Floating Music Button */
@@ -137,7 +185,7 @@ body {
 
 .envelope-subtitle {
   font-size: 11px;
-  letter-spacing: 3px;
+  letter-spacing: 2.5px;
   color: var(--deep-rose);
   font-weight: 600;
   margin-bottom: 12px;
@@ -147,28 +195,39 @@ body {
   font-family: 'Great Vibes', cursive;
   font-size: 46px;
   color: var(--text-dark);
-  margin-bottom: 28px;
+  margin-bottom: 26px;
   text-shadow: 1px 2px 4px rgba(201, 162, 75, 0.2);
 }
 
-/* Luxury Gold Wax Seal */
+/* Luxury Gold Wax Seal with SM Monogram */
 .wax-seal {
-  width: 105px;
-  height: 105px;
+  width: 112px;
+  height: 112px;
   margin: 0 auto 18px;
   border-radius: 50%;
   background: radial-gradient(circle at 30% 30%, #f3d78b, #c9a24b 65%, #9b7625 100%);
   box-shadow: 0 10px 25px rgba(155, 118, 37, 0.45), inset 0 0 0 4px rgba(255, 255, 255, 0.35), inset 0 0 12px rgba(0,0,0,0.2);
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   color: #fff;
-  font-family: 'Cormorant Garamond', serif;
+  animation: floatSeal 2.8s ease-in-out infinite;
+}
+
+.wax-seal .monogram {
+  font-family: 'Great Vibes', cursive;
+  font-size: 34px;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.wax-seal .tap-text {
+  font-family: 'Cormorant Garamond', 'Manjari', serif;
   font-weight: 700;
-  font-size: 17px;
+  font-size: 12px;
   letter-spacing: 1px;
   text-transform: uppercase;
-  animation: floatSeal 2.8s ease-in-out infinite;
 }
 
 @keyframes floatSeal {
@@ -177,9 +236,9 @@ body {
 }
 
 .tap-hint {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--deep-rose);
-  opacity: 0.85;
+  font-weight: 600;
   letter-spacing: 1px;
 }
 
@@ -187,7 +246,7 @@ body {
 .main-wrapper {
   max-width: 620px;
   margin: 0 auto;
-  padding: 25px 18px 60px;
+  padding: 55px 18px 65px;
   position: relative;
   z-index: 10;
   transition: opacity 1.2s ease;
@@ -221,7 +280,6 @@ body {
   position: relative;
 }
 
-/* Inner Gold Frame Line */
 .glass-card::before {
   content: "";
   position: absolute;
@@ -234,45 +292,96 @@ body {
 .bismillah {
   font-family: 'Cormorant Garamond', serif;
   font-style: italic;
-  font-size: 16px;
+  font-size: 17px;
+  font-weight: 600;
   color: var(--deep-rose);
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
-.invite-intro {
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 2.5px;
-  color: #7a6368;
+.family-box {
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(201, 162, 75, 0.3);
+  border-radius: 16px;
+  padding: 14px 12px;
   margin-bottom: 18px;
 }
 
+.parents-names {
+  font-family: 'Cormorant Garamond', 'Noto Serif Malayalam', serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+
+.family-address {
+  font-size: 13px;
+  color: #6e595d;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+
+.phone-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--deep-rose);
+  background: var(--pastel-pink);
+  padding: 4px 12px;
+  border-radius: 20px;
+  text-decoration: none;
+  border: 1px solid rgba(201, 162, 75, 0.3);
+}
+
+.invite-intro {
+  font-size: 13px;
+  color: #7a6368;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
 .couple-names {
-  margin: 15px 0;
+  margin: 10px 0 16px;
 }
 
 .script-name {
   font-family: 'Great Vibes', cursive;
-  font-size: 56px;
+  font-size: 50px;
   font-weight: 400;
   color: var(--deep-rose);
   line-height: 1.15;
   text-shadow: 1px 1px 2px rgba(201, 162, 75, 0.25);
 }
 
-.ampersand {
-  display: block;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 28px;
+.ml-sub-verb {
+  font-family: 'Cormorant Garamond', 'Manjari', serif;
+  font-size: 18px;
   color: var(--gold);
-  margin: 4px 0;
+  font-weight: 600;
+  margin: 6px 0;
+}
+
+.groom-family-box {
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(201, 162, 75, 0.3);
+  border-radius: 16px;
+  padding: 12px;
+  margin-bottom: 16px;
+}
+
+.groom-parents {
+  font-family: 'Cormorant Garamond', 'Noto Serif Malayalam', serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 4px;
 }
 
 .divider {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 18px 0;
+  margin: 16px 0;
   color: var(--gold);
 }
 
@@ -286,7 +395,7 @@ body {
 
 .invite-text {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 19px;
+  font-size: 18px;
   line-height: 1.6;
   color: var(--text-dark);
 }
@@ -299,7 +408,7 @@ body {
   margin-bottom: 18px;
 }
 
-/* Creative Countdown Timer */
+/* Countdown Timer */
 .countdown-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -327,7 +436,7 @@ body {
   display: block;
   font-size: 11px;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 0.5px;
   color: var(--deep-rose);
   margin-top: 6px;
   font-weight: 600;
@@ -337,8 +446,8 @@ body {
 .event-row {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 20px;
-  margin-bottom: 24px;
+  gap: 16px;
+  margin-bottom: 16px;
 }
 
 @media (min-width: 500px) {
@@ -347,29 +456,33 @@ body {
   }
 }
 
-.event-item {
+.event-item, .venue-highlight {
   padding: 16px;
-  background: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.65);
   border-radius: 16px;
   border: 1px solid rgba(232, 165, 178, 0.35);
 }
 
-.event-icon {
-  font-size: 26px;
-  margin-bottom: 8px;
+.venue-highlight {
+  margin-bottom: 22px;
 }
 
-.event-item h3 {
-  font-size: 13px;
+.event-icon {
+  font-size: 26px;
+  margin-bottom: 6px;
+}
+
+.event-item h3, .venue-highlight h3 {
+  font-size: 12px;
   text-transform: uppercase;
-  letter-spacing: 1.5px;
+  letter-spacing: 1px;
   color: var(--gold);
   margin-bottom: 6px;
 }
 
 .highlight-text {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 700;
   color: var(--text-dark);
   margin-bottom: 4px;
@@ -392,7 +505,8 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 12px 22px;
+  gap: 6px;
+  padding: 12px 20px;
   border-radius: 50px;
   font-size: 13px;
   font-weight: 600;
@@ -439,7 +553,7 @@ body {
 }
 
 .footer-quote {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Cormorant Garamond', 'Noto Serif Malayalam', serif;
   font-style: italic;
   font-size: 18px;
   color: var(--deep-rose);
